@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMG Millwork — Bespoke Cabinetry & Custom Millwork · West Palm Beach</title>
+    <meta name="description" content="AMG Millwork crafts bespoke cabinetry and custom millwork for discerning homes and spaces in West Palm Beach, Florida. Every piece is made to exacting specification.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           DESIGN SYSTEM — JAPANDI LUXURY PALETTE
+           ===================================================== */
+        :root {
+            --linen:        #F7F3EE;
+            --cream:        #EDE8DC;
+            --surface:      #F0EBE3;
+            --warm-dark:    #1C1A17;
+            --charcoal:     #2C2A25;
+            --brass:        #B8943F;
+            --brass-light:  #D4AA58;
+            --sage:         #7A9178;
+            --terracotta:   #C4724A;
+            --warm-gray:    #8C867E;
+            --border:       #D4CEC4;
+            --border-dark:  #3A342C;
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans:  'DM Sans', system-ui, sans-serif;
+
+            --ease-silk: cubic-bezier(0.25, 0.1, 0.25, 1);
+            --ease-out:  cubic-bezier(0.0, 0.0, 0.2, 1);
+        }
+
+        /* =====================================================
+           RESET & BASE
+           ===================================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            background-color: var(--linen);
+            color: var(--charcoal);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; max-width: 100%; height: auto; }
+        a   { color: inherit; text-decoration: none; }
+
+        /* =====================================================
+           TYPOGRAPHY UTILITIES
+           ===================================================== */
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .eyebrow-line {
+            width: 2rem;
+            height: 1px;
+            background: var(--brass);
+            flex-shrink: 0;
+        }
+
+        /* =====================================================
+           LAYOUT
+           ===================================================== */
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+        .nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.75rem 3rem;
+            transition: background 0.6s var(--ease-silk),
+                        padding    0.4s var(--ease-silk),
+                        border-color 0.6s var(--ease-silk);
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(247, 243, 238, 0.93);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 1.1rem 3rem;
+            border-bottom-color: var(--border);
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--linen);
+            transition: color 0.4s var(--ease-silk);
+        }
+        .nav.scrolled .nav-logo { color: var(--warm-dark); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(247,243,238,0.72);
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--linen); }
+        .nav.scrolled .nav-links a { color: var(--warm-gray); }
+        .nav.scrolled .nav-links a:hover { color: var(--charcoal); }
+
+        .nav-cta {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 0.65rem 1.5rem;
+            border: 1px solid rgba(247,243,238,0.4);
+            color: var(--linen);
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover { background: var(--linen); color: var(--warm-dark); border-color: var(--linen); }
+        .nav.scrolled .nav-cta { border-color: var(--border); color: var(--charcoal); }
+        .nav.scrolled .nav-cta:hover { background: var(--warm-dark); color: var(--linen); border-color: var(--warm-dark); }
+
+        /* Mobile hamburger */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: var(--linen);
+            transition: background 0.4s ease;
+        }
+        .nav.scrolled .nav-hamburger span { background: var(--charcoal); }
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 680px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/hf_20260402_170737_5d894457-860f-405f-a166-bab38a040c30.png');
+            background-size: cover;
+            background-position: center 40%;
+            transform: scale(1.1) translateY(0px);
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(28,26,23,0.35) 0%,
+                rgba(28,26,23,0.45) 35%,
+                rgba(28,26,23,0.72) 72%,
+                rgba(28,26,23,0.88) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 3rem 5.5rem;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-eyebrow .label { color: rgba(247,243,238,0.85); }
+        .hero-eyebrow-line { width: 2.5rem; height: 1px; background: var(--brass); }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.8rem, 7.5vw, 8rem);
+            font-weight: 300;
+            color: var(--linen);
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            max-width: 13ch;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--brass-light);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(247,243,238,0.88);
+            max-width: 38ch;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .hero-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(247,243,238,0.14);
+            gap: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3.5rem;
+        }
+
+        .hero-stat .label {
+            color: rgba(247,243,238,0.6);
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-stat p {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: rgba(247,243,238,0.95);
+        }
+
+        .hero-scroll-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .hero-scroll-wrap .label { color: rgba(247,243,238,0.38); }
+
+        .scroll-line {
+            width: 1px;
+            height: 3.5rem;
+            background: linear-gradient(to bottom, rgba(184,148,63,0.7), transparent);
+            animation: breathe 2.2s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%,100% { opacity: 0.5; transform: scaleY(1); }
+            50%      { opacity: 1;   transform: scaleY(1.15); }
+        }
+
+        /* =====================================================
+           MARQUEE TICKER
+           ===================================================== */
+        .ticker {
+            background: var(--warm-dark);
+            padding: 1.15rem 0;
+            overflow: hidden;
+            border-top: 1px solid var(--border-dark);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            animation: tickerScroll 32s linear infinite;
+        }
+
+        .ticker-item {
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(247,243,238,0.42);
+            padding: 0 2.25rem;
+            flex-shrink: 0;
+        }
+
+        .ticker-dot { color: var(--brass); font-style: normal; }
+
+        @keyframes tickerScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* =====================================================
+           SECTION COMMON
+           ===================================================== */
+        .section { padding: 7rem 0; }
+
+        /* =====================================================
+           ABOUT
+           ===================================================== */
+        .about { background: var(--linen); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7rem;
+            align-items: center;
+        }
+
+        .about-img-wrap { position: relative; }
+
+        .about-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-caption {
+            position: absolute;
+            bottom: -2rem;
+            right: -2.5rem;
+            background: var(--cream);
+            padding: 1.5rem 1.75rem;
+            max-width: 17rem;
+            border-left: 2px solid var(--brass);
+        }
+
+        .about-caption .label { margin-bottom: 0.5rem; }
+
+        .about-caption p {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.55;
+            color: var(--charcoal);
+        }
+
+        .about-copy { padding-left: 1.5rem; }
+
+        .about-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 3.8vw, 4rem);
+            font-weight: 300;
+            color: var(--warm-dark);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-body {
+            font-size: 1.02rem;
+            line-height: 1.85;
+            color: var(--warm-gray);
+            margin-bottom: 1.4rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 0;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-block {
+            flex: 1;
+            padding-right: 2rem;
+            border-right: 1px solid var(--border);
+        }
+        .stat-block:last-child { border-right: none; padding-right: 0; padding-left: 2rem; }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--brass);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-block .label { color: var(--warm-gray); }
+        .stat-desc { font-size: 0.82rem; color: var(--warm-gray); margin-top: 0.2rem; }
+
+        /* =====================================================
+           SERVICES
+           ===================================================== */
+        .services { background: var(--cream); }
+
+        .services-head {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+            align-items: end;
+            margin-bottom: 4.5rem;
+        }
+
+        .services-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 3.8vw, 4rem);
+            font-weight: 300;
+            color: var(--warm-dark);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .services-intro {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--warm-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border);
+        }
+
+        .svc {
+            padding: 2.75rem 2.5rem 2.75rem 0;
+            border-right: 1px solid var(--border);
+            transition: background 0.45s ease;
+        }
+        .svc:last-child { border-right: none; }
+        .svc:not(:first-child) { padding-left: 2.5rem; }
+        .svc:hover { background: rgba(184,148,63,0.04); }
+
+        .svc-num {
+            font-family: var(--font-serif);
+            font-size: 0.78rem;
+            color: var(--brass);
+            display: block;
+            margin-bottom: 1.4rem;
+        }
+
+        .svc-name {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 300;
+            color: var(--warm-dark);
+            margin-bottom: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .svc-desc {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            color: var(--warm-gray);
+        }
+
+        .svc-more {
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--brass);
+            transition: letter-spacing 0.35s ease;
+        }
+        .svc:hover .svc-more { letter-spacing: 0.28em; }
+
+        /* =====================================================
+           PROCESS
+           ===================================================== */
+        .process {
+            background: var(--warm-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process::after {
+            content: '';
+            position: absolute;
+            top: -25%;
+            right: -8%;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(184,148,63,0.06) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .process-head { text-align: center; margin-bottom: 5rem; }
+
+        .process-head .section-eyebrow { justify-content: center; }
+        .process-head .section-eyebrow .label { color: rgba(247,243,238,0.36); }
+
+        .process-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+            font-weight: 300;
+            color: var(--linen);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            max-width: 22ch;
+            margin: 0 auto;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .step {
+            padding: 3rem 2.5rem 3rem 0;
+            border-right: 1px solid var(--border-dark);
+        }
+        .step:last-child { border-right: none; }
+        .step:not(:first-child) { padding-left: 2.5rem; }
+
+        .step-n {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: rgba(184,148,63,0.18);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: var(--linen);
+            margin-bottom: 0.9rem;
+        }
+
+        .step-desc {
+            font-size: 0.86rem;
+            line-height: 1.85;
+            color: rgba(247,243,238,0.38);
+        }
+
+        /* =====================================================
+           GALLERY
+           ===================================================== */
+        .gallery { background: var(--linen); }
+
+        .gallery-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+        }
+
+        .gallery-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 3.8vw, 4rem);
+            font-weight: 300;
+            color: var(--warm-dark);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .gallery-all {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--brass);
+            border-bottom: 1px solid var(--brass);
+            padding-bottom: 0.15rem;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-all:hover { opacity: 0.55; }
+
+        .gallery-mosaic {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 0.75rem;
+        }
+
+        .gal-item {
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gal-item:nth-child(1) { grid-column: 1 / 7;  }
+        .gal-item:nth-child(2) { grid-column: 7 / 10; }
+        .gal-item:nth-child(3) { grid-column: 10/ 13; }
+        .gal-item:nth-child(4) { grid-column: 1 / 5;  }
+        .gal-item:nth-child(5) { grid-column: 5 / 9;  }
+        .gal-item:nth-child(6) { grid-column: 9 / 13; }
+
+        .gal-item img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.25,0.1,0.25,1);
+        }
+
+        .gal-item:nth-child(1) img,
+        .gal-item:nth-child(2) img,
+        .gal-item:nth-child(3) img { height: 400px; }
+
+        .gal-item:nth-child(4) img,
+        .gal-item:nth-child(5) img,
+        .gal-item:nth-child(6) img { height: 300px; }
+
+        .gal-item:hover img { transform: scale(1.05); }
+
+        /* =====================================================
+           PHILOSOPHY PULL QUOTE
+           ===================================================== */
+        .philosophy {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .phil-inner { max-width: 820px; margin: 0 auto; }
+
+        .phil-rule {
+            width: 2.5rem;
+            height: 1px;
+            background: var(--brass);
+            margin: 0 auto 2.5rem;
+        }
+
+        .phil-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--warm-dark);
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+        }
+
+        .phil-quote em {
+            font-style: normal;
+            color: var(--brass);
+        }
+
+        .phil-attr {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+
+        /* =====================================================
+           VALUES BAND
+           ===================================================== */
+        .values {
+            background: var(--linen);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .val {
+            padding: 3.25rem 2rem;
+            border-right: 1px solid var(--border);
+            text-align: center;
+        }
+        .val:last-child { border-right: none; }
+
+        .val-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .val-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--warm-dark);
+            margin-bottom: 0.7rem;
+        }
+
+        .val-desc {
+            font-size: 0.84rem;
+            line-height: 1.75;
+            color: var(--warm-gray);
+        }
+
+        /* =====================================================
+           CONTACT
+           ===================================================== */
+        .contact {
+            background: var(--warm-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(184,148,63,0.07) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .contact-left .section-eyebrow .label { color: rgba(247,243,238,0.35); }
+
+        .contact-title {
+            font-family: var(--font-sans);
+            font-size: clamp(2.8rem, 4.5vw, 5.2rem);
+            font-weight: 300;
+            color: var(--linen);
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-body {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: rgba(247,243,238,0.45);
+            margin-bottom: 3rem;
+        }
+
+        .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .contact-detail .label { color: rgba(247,243,238,0.28); margin-bottom: 0.35rem; }
+
+        .contact-detail p {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            color: rgba(247,243,238,0.68);
+        }
+
+        /* Form */
+        .contact-form { display: flex; flex-direction: column; gap: 1.75rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+
+        .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .form-field label {
+            font-size: 0.58rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(247,243,238,0.6);
+        }
+
+        .form-field input,
+        .form-field textarea,
+        .form-field select {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(247,243,238,0.35);
+            padding: 0.8rem 0;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--linen);
+            outline: none;
+            transition: border-color 0.35s ease;
+            -webkit-appearance: none;
+            border-radius: 0;
+        }
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder { color: rgba(247,243,238,0.4); }
+
+        .form-field input:focus,
+        .form-field textarea:focus,
+        .form-field select:focus { border-bottom-color: var(--brass); }
+
+        .form-field textarea { resize: none; height: 100px; }
+
+        .form-field select option { background: var(--warm-dark); color: var(--linen); }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.05rem 2.5rem;
+            background: var(--brass);
+            color: var(--warm-dark);
+            font-family: var(--font-sans);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: background 0.35s ease, transform 0.35s var(--ease-out);
+        }
+        .btn-primary:hover { background: var(--brass-light); transform: translateX(5px); }
+
+        .btn-arrow { transition: transform 0.35s var(--ease-out); }
+        .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+        .footer {
+            background: #111009;
+            padding: 2.75rem 0;
+            border-top: 1px solid rgba(58,52,44,0.5);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: rgba(247,243,238,0.4);
+        }
+
+        .footer-copy { font-size: 0.7rem; color: rgba(247,243,238,0.2); letter-spacing: 0.04em; }
+
+        .footer-links { display: flex; gap: 2rem; list-style: none; }
+
+        .footer-links a {
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(247,243,238,0.25);
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: rgba(247,243,238,0.6); }
+
+        /* =====================================================
+           SCROLL REVEAL
+           ===================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(1.8rem);
+            transition: opacity 1s var(--ease-silk), transform 1s var(--ease-silk);
+        }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        .d1 { transition-delay: 0.08s; }
+        .d2 { transition-delay: 0.16s; }
+        .d3 { transition-delay: 0.24s; }
+        .d4 { transition-delay: 0.32s; }
+        .d5 { transition-delay: 0.40s; }
+        .d6 { transition-delay: 0.48s; }
+
+        /* =====================================================
+           RESPONSIVE — TABLET
+           ===================================================== */
+        @media (max-width: 1024px) {
+            .about-grid      { grid-template-columns: 1fr; gap: 3.5rem; }
+            .about-copy      { padding-left: 0; }
+            .about-caption   { right: 0; }
+            .services-head   { grid-template-columns: 1fr; gap: 1.75rem; }
+            .services-grid   { grid-template-columns: 1fr 1fr; }
+            .services-grid .svc:nth-child(2) { border-right: none; }
+            .process-steps   { grid-template-columns: 1fr 1fr; }
+            .process-steps .step:nth-child(2) { border-right: none; }
+            .contact-grid    { grid-template-columns: 1fr; gap: 4rem; }
+        }
+
+        /* =====================================================
+           RESPONSIVE — MOBILE
+           ===================================================== */
+        @media (max-width: 768px) {
+            .section { padding: 4.5rem 0; }
+            .container { padding: 0 1.5rem; }
+
+            .nav { padding: 1.25rem 1.5rem; }
+            .nav.scrolled { padding: 1rem 1.5rem; }
+            .nav-links, .nav-cta { display: none; }
+            .nav-hamburger { display: flex; }
+
+            .hero-content { padding: 0 1.5rem 3.5rem; }
+            .hero-stats   { display: none; }
+            .hero-footer  { justify-content: flex-end; }
+
+            .about-caption { position: static; margin-top: 1rem; border-left: 2px solid var(--brass); }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .svc { border-right: none !important; border-bottom: 1px solid var(--border); padding: 2.25rem 0 !important; }
+            .svc:last-child { border-bottom: none; }
+
+            .process-steps { grid-template-columns: 1fr; }
+            .step { border-right: none !important; border-bottom: 1px solid var(--border-dark); padding: 2rem 0 !important; }
+            .step:last-child { border-bottom: none; }
+
+            .gallery-mosaic {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+            .gal-item:nth-child(1) { grid-column: 1/3; }
+            .gal-item:nth-child(2) { grid-column: 1/2; }
+            .gal-item:nth-child(3) { grid-column: 2/3; }
+            .gal-item:nth-child(4) { grid-column: 1/2; }
+            .gal-item:nth-child(5) { grid-column: 2/3; }
+            .gal-item:nth-child(6) { grid-column: 1/3; }
+            .gal-item img { height: 220px !important; }
+            .gal-item:nth-child(1) img { height: 300px !important; }
+
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .val:nth-child(2), .val:nth-child(4) { border-right: none; }
+
+            .form-row { grid-template-columns: 1fr; gap: 1.25rem; }
+
+            .footer-inner { flex-direction: column; text-align: center; gap: 1.25rem; }
+
+            .gallery-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ======================================================
+     NAVIGATION
+     ====================================================== -->
+<nav class="nav" id="main-nav" aria-label="Primary navigation">
+    <a href="#" class="nav-logo" aria-label="AMG Millwork home">AMG Millwork</a>
+
+    <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-cta">Begin a Project</a>
+
+    <button class="nav-hamburger" aria-label="Open menu" id="hamburger">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+<section class="hero" id="top" aria-label="Hero">
+    <div class="hero-bg" id="hero-bg" role="img" aria-label="Luxury kitchen with custom cabinetry"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <div class="hero-eyebrow-line"></div>
+            <span class="label">High End Cabinetry · Residential &amp; Commercial</span>
+        </div>
+
+        <h1 class="hero-title">
+            Where wood<br>becomes <em>legacy</em>
+        </h1>
+
+        <p class="hero-sub">
+            Handcrafted cabinetry and custom millwork, made to exacting specification for homes and spaces that endure.
+        </p>
+
+        <div class="hero-footer">
+            <div class="hero-stats" aria-label="Key facts">
+                <div class="hero-stat">
+                    <span class="label">Based in</span>
+                    <p>West Palm Beach, Florida</p>
+                </div>
+                <div class="hero-stat">
+                    <span class="label">Specialty</span>
+                    <p>Custom Cabinetry &amp; Millwork</p>
+                </div>
+                <div class="hero-stat">
+                    <span class="label">Service Area</span>
+                    <p>South Florida &amp; Beyond</p>
+                </div>
+            </div>
+
+            <div class="hero-scroll-wrap" aria-hidden="true">
+                <span class="label">Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     MARQUEE TICKER
+     ====================================================== -->
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span class="ticker-item">Custom Cabinetry <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Bespoke Millwork <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Kitchen &amp; Bath <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Built-In Storage <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Commercial Interiors <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Handcrafted to Specification <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">West Palm Beach, Florida <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Designed to Endure <span class="ticker-dot">·</span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item">Custom Cabinetry <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Bespoke Millwork <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Kitchen &amp; Bath <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Built-In Storage <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Commercial Interiors <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Handcrafted to Specification <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">West Palm Beach, Florida <span class="ticker-dot">·</span></span>
+        <span class="ticker-item">Designed to Endure <span class="ticker-dot">·</span></span>
+    </div>
+</div>
+
+
+<!-- ======================================================
+     ABOUT
+     ====================================================== -->
+<section class="section about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+        <div class="about-grid">
+
+            <div class="about-img-wrap reveal">
+                <img
+                    class="about-img"
+                    src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=900&q=85"
+                    alt="Craftsman working on custom cabinetry in workshop"
+                    loading="lazy"
+                    width="900"
+                    height="1200"
+                >
+                <div class="about-caption">
+                    <span class="label">Our Workshop</span>
+                    <p>Every joint cut by hand. Every surface given its due care.</p>
+                </div>
+            </div>
+
+            <div class="about-copy">
+                <div class="section-eyebrow reveal">
+                    <div class="eyebrow-line"></div>
+                    <span class="label">Our Story</span>
+                </div>
+
+                <h2 class="about-title reveal d1" id="about-heading">
+                    Craft that speaks before it is touched
+                </h2>
+
+                <p class="about-body reveal d2">
+                    AMG Millwork is a custom cabinetry and woodworking business specializing in designing and crafting unique, durable woodwork for residential and commercial spaces. Our skilled craftsmen use only the finest eco-friendly materials to create premium quality cabinets and custom millwork that meet the specific needs and preferences of each client.
+                </p>
+
+                <p class="about-body reveal d3">
+                    Based in West Palm Beach, we serve homeowners, architects, and developers throughout South Florida and beyond. Each commission begins with listening. To the space, to the client, to the material itself. Only then do we make the first cut.
+                </p>
+
+                <div class="about-stats reveal d4">
+                    <div class="stat-block">
+                        <div class="stat-number">Custom</div>
+                        <span class="label">Every Project</span>
+                        <p class="stat-desc">No two spaces are the same. Every piece is built specifically for you.</p>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">Full</div>
+                        <span class="label">Service</span>
+                        <p class="stat-desc">From design and fabrication to delivery and installation, we handle it all.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     SERVICES
+     ====================================================== -->
+<section class="section services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+
+        <div class="services-head">
+            <div>
+                <div class="section-eyebrow reveal">
+                    <div class="eyebrow-line"></div>
+                    <span class="label">What We Build</span>
+                </div>
+                <h2 class="services-title reveal d1" id="services-heading">Every space,<br>considered</h2>
+            </div>
+            <p class="services-intro reveal d2">
+                We create custom cabinetry for residential and commercial spaces. Our team of experts designs and crafts every project with the highest quality materials and uncompromising attention to detail, from kitchens and bathrooms to offices and commercial interiors.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="svc reveal">
+                <span class="svc-num">01</span>
+                <h3 class="svc-name">Kitchen Cabinetry</h3>
+                <p class="svc-desc">The kitchen is the most used and most seen room in any home. We design and build cabinetry that balances function with beauty, with storage that feels intentional in every way.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+            <div class="svc reveal d1">
+                <span class="svc-num">02</span>
+                <h3 class="svc-name">Bathroom Vanities</h3>
+                <p class="svc-desc">A bespoke vanity transforms a bathroom into a sanctuary. Proportioned precisely to the room, finished to your specification, built to last well beyond the decade.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+            <div class="svc reveal d2">
+                <span class="svc-num">03</span>
+                <h3 class="svc-name">Built-In Storage</h3>
+                <p class="svc-desc">Bookcases, wardrobes, media walls, and custom closets that become part of the architecture rather than additions to it. Every millimeter measured. Every dimension intentional.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+            <div class="svc reveal d3">
+                <span class="svc-num">04</span>
+                <h3 class="svc-name">Commercial Interiors</h3>
+                <p class="svc-desc">Restaurants, offices, and hospitality spaces that carry the quality of bespoke residential work. Built for high use, designed for enduring first impressions.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+            <div class="svc reveal d4">
+                <span class="svc-num">05</span>
+                <h3 class="svc-name">Architectural Millwork</h3>
+                <p class="svc-desc">Crown moulding, wainscoting, coffered ceilings, and custom trim that give a home its true character. Details that speak quietly but carry everything.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+            <div class="svc reveal d5">
+                <span class="svc-num">06</span>
+                <h3 class="svc-name">Custom Furniture</h3>
+                <p class="svc-desc">Islands, dining tables, credenzas, and statement pieces made to specification. One-of-a-kind objects that belong completely to the spaces they inhabit.</p>
+                <span class="svc-more">Explore →</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     PROCESS
+     ====================================================== -->
+<section class="section process" id="process" aria-labelledby="process-heading">
+    <div class="container">
+
+        <div class="process-head">
+            <div class="section-eyebrow reveal">
+                <div class="eyebrow-line"></div>
+                <span class="label">How We Work</span>
+                <div class="eyebrow-line"></div>
+            </div>
+            <h2 class="process-title reveal d1" id="process-heading">
+                A considered journey, from first conversation to final installation
+            </h2>
+        </div>
+
+        <div class="process-steps">
+            <div class="step reveal">
+                <div class="step-n">01</div>
+                <h3 class="step-title">Conceive</h3>
+                <p class="step-desc">Every project begins with a conversation about the space, its use, its light, and the people who will live in it. We listen before we design. We ask before we answer.</p>
+            </div>
+            <div class="step reveal d1">
+                <div class="step-n">02</div>
+                <h3 class="step-title">Design</h3>
+                <p class="step-desc">Drawings made with care. Dimensions verified against the real room. Materials selected for how they age, not merely how they look on day one.</p>
+            </div>
+            <div class="step reveal d2">
+                <div class="step-n">03</div>
+                <h3 class="step-title">Craft</h3>
+                <p class="step-desc">Built in our West Palm Beach workshop by skilled craftspeople who take personal ownership of every piece. No shortcuts. No compromises.</p>
+            </div>
+            <div class="step reveal d3">
+                <div class="step-n">04</div>
+                <h3 class="step-title">Install</h3>
+                <p class="step-desc">Delivered and installed by our own team. We do not consider a project complete until everything is level, aligned, and exactly as designed.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     GALLERY
+     ====================================================== -->
+<section class="section gallery" id="gallery" aria-labelledby="gallery-heading">
+    <div class="container">
+
+        <div class="gallery-head">
+            <div>
+                <div class="section-eyebrow reveal">
+                    <div class="eyebrow-line"></div>
+                    <span class="label">Selected Work</span>
+                </div>
+                <h2 class="gallery-title reveal d1" id="gallery-heading">The work,<br>as built</h2>
+            </div>
+            <a href="#contact" class="gallery-all reveal d2">View All Projects</a>
+        </div>
+
+        <div class="gallery-mosaic">
+            <div class="gal-item reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&q=82"
+                    alt="Open-plan kitchen with floor-to-ceiling custom cabinetry"
+                    loading="lazy" width="1000" height="400"
+                >
+            </div>
+            <div class="gal-item reveal d1">
+                <img
+                    src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=82"
+                    alt="Kitchen island with marble countertop"
+                    loading="lazy" width="600" height="400"
+                >
+            </div>
+            <div class="gal-item reveal d2">
+                <img
+                    src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=82"
+                    alt="Warm-toned kitchen interior"
+                    loading="lazy" width="600" height="400"
+                >
+            </div>
+            <div class="gal-item reveal d1">
+                <img
+                    src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=700&q=82"
+                    alt="Living room with integrated built-in shelving"
+                    loading="lazy" width="700" height="300"
+                >
+            </div>
+            <div class="gal-item reveal d2">
+                <img
+                    src="https://images.unsplash.com/photo-1615529162924-f8605388461d?w=700&q=82"
+                    alt="Contemporary kitchen with handleless cabinetry"
+                    loading="lazy" width="700" height="300"
+                >
+            </div>
+            <div class="gal-item reveal d3">
+                <img
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=82"
+                    alt="Close-up detail of custom cabinet joinery"
+                    loading="lazy" width="700" height="300"
+                >
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     PHILOSOPHY PULL QUOTE
+     ====================================================== -->
+<section class="section philosophy" aria-label="Philosophy">
+    <div class="container">
+        <div class="phil-inner">
+            <div class="phil-rule reveal"></div>
+            <blockquote class="phil-quote reveal d1">
+                "A well-made cabinet does not announce itself. It simply makes the room feel <em>inevitable</em>, as though it could not have been any other way."
+            </blockquote>
+            <div class="phil-rule reveal d2"></div>
+            <p class="phil-attr reveal d3">The AMG Millwork Philosophy</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     VALUES BAND
+     ====================================================== -->
+<section class="values" aria-label="Our values">
+    <div class="container">
+        <div class="values-grid">
+
+            <div class="val reveal">
+                <svg class="val-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="26" height="26" stroke="#B8943F" stroke-width="0.9"/>
+                    <rect x="13" y="13" width="14" height="14" stroke="#B8943F" stroke-width="0.7"/>
+                    <line x1="20" y1="7" x2="20" y2="33" stroke="#B8943F" stroke-width="0.6"/>
+                    <line x1="7" y1="20" x2="33" y2="20" stroke="#B8943F" stroke-width="0.6"/>
+                </svg>
+                <h4 class="val-title">Precision</h4>
+                <p class="val-desc">Every measurement verified. Every cut deliberate. Tolerances held to fractions of a millimeter.</p>
+            </div>
+
+            <div class="val reveal d1">
+                <svg class="val-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <circle cx="20" cy="20" r="12" stroke="#B8943F" stroke-width="0.9"/>
+                    <circle cx="20" cy="20" r="4"  stroke="#B8943F" stroke-width="0.7"/>
+                    <line x1="20" y1="8"  x2="20" y2="5"  stroke="#B8943F" stroke-width="0.7"/>
+                    <line x1="20" y1="32" x2="20" y2="35" stroke="#B8943F" stroke-width="0.7"/>
+                    <line x1="8"  y1="20" x2="5"  y2="20" stroke="#B8943F" stroke-width="0.7"/>
+                    <line x1="32" y1="20" x2="35" y2="20" stroke="#B8943F" stroke-width="0.7"/>
+                </svg>
+                <h4 class="val-title">Endurance</h4>
+                <p class="val-desc">Built for the long life of the home. Materials chosen for how they age, not how they photograph.</p>
+            </div>
+
+            <div class="val reveal d2">
+                <svg class="val-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M20 5 L35 13.5 L35 26.5 L20 35 L5 26.5 L5 13.5 Z" stroke="#B8943F" stroke-width="0.9" fill="none"/>
+                    <path d="M20 12 L28 16.5 L28 23.5 L20 28 L12 23.5 L12 16.5 Z" stroke="#B8943F" stroke-width="0.7" fill="none"/>
+                </svg>
+                <h4 class="val-title">Integrity</h4>
+                <p class="val-desc">What we quote, we build. What we build, we stand behind. No surprises. No shortcuts.</p>
+            </div>
+
+            <div class="val reveal d3">
+                <svg class="val-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7 33 Q20 6 33 33" stroke="#B8943F" stroke-width="0.9" fill="none"/>
+                    <path d="M12 27 Q20 12 28 27" stroke="#B8943F" stroke-width="0.7" fill="none"/>
+                    <line x1="20" y1="6" x2="20" y2="33" stroke="#B8943F" stroke-width="0.5" stroke-dasharray="2 3"/>
+                </svg>
+                <h4 class="val-title">Partnership</h4>
+                <p class="val-desc">We work alongside architects, designers, and homeowners as a trusted collaborator, not just a vendor.</p>
+            </div>
+
+            <div class="val reveal d4">
+                <svg class="val-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M20 8 C12 8 7 14 7 20 C7 26 11 31 20 34 C29 31 33 26 33 20 C33 14 28 8 20 8 Z" stroke="#B8943F" stroke-width="0.9" fill="none"/>
+                    <path d="M20 14 C16 14 13 17 13 20 C13 23 15 26 20 28 C25 26 27 23 27 20 C27 17 24 14 20 14 Z" stroke="#B8943F" stroke-width="0.7" fill="none"/>
+                    <line x1="20" y1="8" x2="20" y2="34" stroke="#B8943F" stroke-width="0.5" stroke-dasharray="2 3"/>
+                </svg>
+                <h4 class="val-title">Eco-Friendly</h4>
+                <p class="val-desc">Only the finest sustainable materials, chosen for their character, their responsibility, and the way they grow more beautiful with time.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     CONTACT
+     ====================================================== -->
+<section class="section contact" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="contact-grid">
+
+            <div class="contact-left">
+                <div class="section-eyebrow reveal">
+                    <div class="eyebrow-line"></div>
+                    <span class="label">Begin a Conversation</span>
+                </div>
+
+                <h2 class="contact-title reveal d1" id="contact-heading">
+                    Your vision,<br>built to last
+                </h2>
+
+                <p class="contact-body reveal d2">
+                    A commission with AMG Millwork begins with a conversation, not a quote. Tell us about your space and what you are hoping to create. We will tell you what is possible.
+                </p>
+
+                <div class="contact-details reveal d3">
+                    <div class="contact-detail">
+                        <span class="label">Workshop</span>
+                        <p>7150 Devons Road<br>West Palm Beach, FL 33404</p>
+                    </div>
+                    <div class="contact-detail">
+                        <span class="label">Telephone</span>
+                        <p><a href="tel:+15617858733" style="color:inherit;">(561) 785-8733</a></p>
+                    </div>
+                    <div class="contact-detail">
+                        <span class="label">Email</span>
+                        <p><a href="mailto:edgar@amgmillwork.net" style="color:inherit;">edgar@amgmillwork.net</a></p>
+                    </div>
+                    <div class="contact-detail">
+                        <span class="label">Service Area</span>
+                        <p>Palm Beach County · Broward · Miami-Dade</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal d2" id="contact-form" novalidate>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="cf-name">Full Name</label>
+                        <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="cf-email">Email Address</label>
+                        <input type="email" id="cf-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="cf-phone">Phone Number</label>
+                        <input type="tel" id="cf-phone" name="phone" placeholder="(561) 000-0000" autocomplete="tel">
+                    </div>
+                    <div class="form-field">
+                        <label for="cf-service">Project Type</label>
+                        <select id="cf-service" name="service">
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="kitchen">Kitchen Cabinetry</option>
+                            <option value="bathroom">Bathroom Vanities</option>
+                            <option value="builtin">Built-In Storage</option>
+                            <option value="commercial">Commercial Interiors</option>
+                            <option value="millwork">Architectural Millwork</option>
+                            <option value="furniture">Custom Furniture</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="cf-message">Tell us about your project</label>
+                    <textarea id="cf-message" name="message" placeholder="Describe your vision, the space, and your timeline…"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Send Enquiry <span class="btn-arrow">→</span>
+                </button>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     FOOTER
+     ====================================================== -->
+<footer class="footer" aria-label="Footer">
+    <div class="container">
+        <div class="footer-inner">
+            <span class="footer-logo">AMG Millwork</span>
+            <span class="footer-copy">© 2024 AMG Millwork, Inc. · West Palm Beach, Florida</span>
+            <ul class="footer-links" role="list">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ======================================================
+     JAVASCRIPT
+     ====================================================== -->
+<script>
+(function () {
+    'use strict';
+
+    /* --------------------------------------------------
+       NAV — scroll state
+       -------------------------------------------------- */
+    const nav = document.getElementById('main-nav');
+
+    function onScroll() {
+        nav.classList.toggle('scrolled', window.scrollY > 55);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* --------------------------------------------------
+       HERO — subtle parallax
+       -------------------------------------------------- */
+    const heroBg = document.getElementById('hero-bg');
+    const heroSection = document.querySelector('.hero');
+
+    function onParallax() {
+        const sy = window.scrollY;
+        if (sy < heroSection.offsetHeight) {
+            heroBg.style.transform = 'scale(1.1) translateY(' + (sy * 0.32) + 'px)';
+        }
+    }
+
+    window.addEventListener('scroll', onParallax, { passive: true });
+
+    /* --------------------------------------------------
+       SCROLL REVEAL — IntersectionObserver
+       -------------------------------------------------- */
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+    reveals.forEach(function (el) { observer.observe(el); });
+
+    /* --------------------------------------------------
+       SMOOTH ANCHOR LINKS
+       -------------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            window.scrollTo({
+                top: target.getBoundingClientRect().top + window.scrollY - 80,
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    /* --------------------------------------------------
+       CONTACT FORM — demo handler
+       -------------------------------------------------- */
+    var form = document.getElementById('contact-form');
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('.btn-primary');
+            btn.innerHTML = 'Message received ✓';
+            btn.style.background = '#7A9178';
+            btn.disabled = true;
+        });
+    }
+
+    /* --------------------------------------------------
+       HAMBURGER — mobile placeholder
+       -------------------------------------------------- */
+    var hamburger = document.getElementById('hamburger');
+    if (hamburger) {
+        hamburger.addEventListener('click', function () {
+            /* Extend with a mobile nav drawer as needed */
+            alert('Navigation menu — extend as needed.');
+        });
+    }
+
+}());
+</script>
+
+</body>
+</html>
